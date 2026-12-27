@@ -1,15 +1,11 @@
 FROM ubuntu:22.04
 
-RUN apt-get update && apt-get install -y wget unzip ca-certificates && rm -rf /var/lib/apt/lists/*
+RUN apt-get update && apt-get install -y ca-certificates curl && rm -rf /var/lib/apt/lists/*
 
 WORKDIR /app
 
-RUN wget -q https://github.com/godotengine/godot/releases/download/4.7.2-stable/Godot_v4.7.2-stable_linux.x86_64.zip \
-    && unzip Godot_v4.7.2-stable_linux.x86_64.zip \
-    && mv Godot_v4.7.2-stable_linux.x86_64 godot \
-    && chmod +x godot \
-    && rm Godot_v4.7.2-stable_linux.x86_64.zip
+RUN curl -L -o servidor.x86_64 "https://github.com/SEU_USUARIO/servidor-capivara/releases/download/v1/servidor.x86_64" \
+ && curl -L -o servidor.pck "https://github.com/SEU_USUARIO/servidor-capivara/releases/download/v1/servidor.pck" \
+ && chmod +x servidor.x86_64
 
-COPY servidor.pck ./
-
-CMD ["./godot", "--headless", "--main-pack", "servidor.pck", "--server"]
+CMD ["./servidor.x86_64", "--headless", "--server"]
