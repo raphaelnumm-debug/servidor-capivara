@@ -1,11 +1,12 @@
 FROM ubuntu:22.04
 
-RUN apt-get update && apt-get install -y ca-certificates curl && rm -rf /var/lib/apt/lists/*
+RUN apt-get update && apt-get install -y ca-certificates curl libfontconfig1 && rm -rf /var/lib/apt/lists/*
 
 WORKDIR /app
 
-RUN curl -L -o servidor.x86_64 "https://github.com/SEU_USUARIO/servidor-capivara/releases/download/v1/servidor.x86_64" \
- && curl -L -o servidor.pck "https://github.com/SEU_USUARIO/servidor-capivara/releases/download/v1/servidor.pck" \
- && chmod +x servidor.x86_64
+RUN curl -fSL -o servidor.x86_64 "COLA_AQUI_O_LINK_DIRETO_DO_SERVIDOR_X86_64" \
+ && curl -fSL -o servidor.pck "COLA_AQUI_O_LINK_DIRETO_DO_SERVIDOR_PCK" \
+ && chmod +x servidor.x86_64 \
+ && ls -lh servidor.x86_64 servidor.pck
 
-CMD ["./servidor.x86_64", "--headless", "--server"]
+CMD ["./servidor.x86_64", "--headless", "--main-pack", "servidor.pck", "--server", "--verbose"]
