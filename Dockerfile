@@ -9,4 +9,4 @@ RUN curl -fSL -o servidor.x86_64 "https://github.com/raphaelnumm-debug/servidor-
  && chmod +x servidor.x86_64 \
  && ls -lh servidor.x86_64 servidor.pck
 
-CMD ["./servidor.x86_64", "--headless", "--main-pack", "servidor.pck", "--server", "--verbose"]
+CMD ["./servidor.x86_64", "--headless", "--server"]
